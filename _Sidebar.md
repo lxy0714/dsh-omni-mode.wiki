@@ -5,12 +5,19 @@
 - [Home｜首页](Home)
 - [Installation｜安装、升级与卸载](Installation)
 - [What-It-Does｜它能做什么](What-It-Does)
+- [Troubleshooting｜故障排查指南](Troubleshooting)
 - [FAQ｜常见问题](FAQ)
 
 ### 能力与模式
 
 - [Capabilities-and-Boundaries｜能力与边界](Capabilities-and-Boundaries)
 - [Presets-and-Modes｜预设与模式](Presets-and-Modes)
+- [Domain-Skills-Reference｜领域技能与随包技能参考](Domain-Skills-Reference)
+
+### 架构与证据
+
+- [Architecture-and-Internals｜架构与内部机制](Architecture-and-Internals)
+- [Benchmarks-and-Evidence｜基准、实验与证据口径](Benchmarks-and-Evidence)
 
 ### 定制与维护
 

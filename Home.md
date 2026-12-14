@@ -58,8 +58,14 @@ MIT 许可证允许使用、修改、fork 与再分发；再分发时请保留 [
 | [自定义](Customization) | fork/clone 工作流、关键入口文件、配置与隔离组、修改后验证、替换与并存规则 |
 | [验证与开发](Verification-and-Development) | npm scripts、29 个测试文件、证据分层、文档记录数字、模拟适配器事实、VERIFICATION 限制、CI 与贡献指南 |
 | [预设与模式](Presets-and-Modes) | 一个 `omni` 预设的组成、13 个随包技能、“100 套来源预设”的真实含义与分类、按需加载和选择建议 |
+| [架构与内部机制](Architecture-and-Internals) | 深入源码：包结构与 `cordis.patch.yml`、加载/激活链路、推理选档、自适应保留与官方压缩的关系、隔离组与改代码不变量（偏机制；操作指南见自定义） |
+| [领域技能与随包技能参考](Domain-Skills-Reference) | 13 个随包技能的逐项手册：定位、触发条件、核心工作流、交付物、依赖边界与源码链接，附按任务选技能场景索引 |
+| [基准、实验与证据口径](Benchmarks-and-Evidence) | 40/52 题受控对照、阶段 A/B/C、12 项领域任务、原生探针与防护前后回归；逐项说明做法、数字、局限及“可引用／不可引用”证据等级 |
 | [兼容与升级](Compatibility-and-Upgrades) | 精确 DSH 版本矩阵、`0.3.0-rc.1` 的验证程度、版本里程碑、升级/回滚步骤与兼容性陷阱 |
 | [FAQ](FAQ) | 常见问题：是不是新模型、是否绕过权限、为什么测试没跑、怎么反馈问题等 |
+| [故障排查指南](Troubleshooting) | 面向使用中的“症状→原因→检查→处理”：版本门禁、旧包冲突、看不到预设、旧会话修订、技能触发、保留/压缩、验证失败、媒体阻塞、CLI 权限与 Issues 反馈清单 |
+
+四个深度页面各有侧重：[架构与内部机制](Architecture-and-Internals) 回答“机制怎么运转、改代码不能破坏什么”，[领域技能与随包技能参考](Domain-Skills-Reference) 是“该用哪个方法、它交付什么”的查询手册，[基准、实验与证据口径](Benchmarks-and-Evidence) 帮评估者分清契约、模拟、真实产物与未证明项，[故障排查指南](Troubleshooting) 在遇到实际问题时按症状定位；只想安装使用可先读原有入门与模式页面。
 
 ## 推荐阅读路径
 
@@ -70,6 +76,7 @@ MIT 许可证允许使用、修改、fork 与再分发；再分发时请保留 [
 3. [预设与模式](Presets-and-Modes) — 弄清“一个 `omni` 预设”和“100 套来源预设”不是一回事。
 4. [FAQ](FAQ) — 排除“装了是不是就有所有工具”“为什么它没有自动出图”等误解。
 5. [能力与边界](Capabilities-and-Boundaries) — 真正要完成外部工具、账号、代码视觉任务前再查依赖。
+6. [故障排查指南](Troubleshooting) — 安装被拒、看不到预设、技能不触发、验证/媒体失败时按症状查。
 
 ### 自定义：改自己的版本
 
@@ -84,6 +91,25 @@ MIT 许可证允许使用、修改、fork 与再分发；再分发时请保留 [
 2. [兼容与升级](Compatibility-and-Upgrades) — 兼容门禁如何冻结、历史标签为何不改写。
 3. [预设与模式](Presets-and-Modes) — 领域技能、能力目录与来源研究的口径。
 4. 仓库内 [CONTRIBUTING.md](https://github.com/lxy0714/dsh-omni-mode/blob/main/CONTRIBUTING.md) 与 [docs/README.md](https://github.com/lxy0714/dsh-omni-mode/blob/main/docs/README.md) — 贡献规则与完整文档索引。
+
+### 想读懂／审核实现：先看架构与不变量
+
+1. [架构与内部机制](Architecture-and-Internals) — 包结构、组合 YAML、加载链路、选档/保留/压缩时序、隔离组与关键不变量。
+2. [领域技能与随包技能参考](Domain-Skills-Reference) — 13 个技能逐项触发与边界，核对“方法”与“执行能力”的区别。
+3. [自定义](Customization) — 确认哪些入口可改、改后如何安装与并存。
+
+### 评估者／技术选型：先看证据口径再看结论
+
+1. [基准、实验与证据口径](Benchmarks-and-Evidence) — 每个实验想验证什么、数字与负结果、可引用与不可引用的结论。
+2. [验证与开发](Verification-and-Development) — 测试层次、模拟适配器与真实渲染/模型评测的区别。
+3. [兼容与升级](Compatibility-and-Upgrades) — 前五版与 `0.3.0-rc.1` 的验证程度差异，避免把加载层核验当完整兼容。
+4. [能力与边界](Capabilities-and-Boundaries) — `verified` 本地契约、方法、外部依赖与未覆盖项的边界。
+
+### 按任务找方法／遇到具体故障
+
+1. [领域技能与随包技能参考](Domain-Skills-Reference) — 复杂工程、写作、游戏、图像/视频代码生成、决策访谈等场景该看哪个技能。
+2. [预设与模式](Presets-and-Modes) — 技能按需加载、`omni` 单预设与 100 套来源研究的区别。
+3. [故障排查指南](Troubleshooting) — 按症状定位并准备可复现、脱敏的反馈信息。
 
 ## 仓库状态摘要
 
