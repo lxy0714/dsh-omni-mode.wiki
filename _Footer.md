@@ -1,0 +1,1 @@
+© 2026 lxy0714 · [dsh-omni-mode 源码](https://github.com/lxy0714/dsh-omni-mode) · [MIT 许可证](https://github.com/lxy0714/dsh-omni-mode/blob/main/LICENSE) · [第三方声明](https://github.com/lxy0714/dsh-omni-mode/blob/main/THIRD_PARTY_NOTICES.md)
